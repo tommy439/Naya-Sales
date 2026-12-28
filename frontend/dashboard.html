@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Seller Dashboard | NAYA GOOD SALES</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+
+    <!-- Seller Subscription Promotion -->
+    <div class="subscription-overlay" id="subscriptionOverlay">
+        <div class="subscription-modal">
+            <button class="subscription-close" id="closeSubscription">&times;</button>
+
+            <span class="subscription-tag">GROW YOUR BUSINESS</span>
+
+            <h2>Give Your Products the Spotlight!</h2>
+
+            <p>
+                Want more customers to discover your products?
+                Promote your store and give your products more visibility
+                across NAYA GOOD SALES.
+            </p>
+
+            <h3>Choose Your Promotion Plan</h3>
+
+            <div class="subscription-plans">
+
+                <div class="subscription-plan">
+                    <h4>Weekly</h4>
+                    <h2>$90</h2>
+                    <p>7 days of promotion</p>
+                    <button onclick="selectSubscription('Weekly', 90)">
+                        Choose Plan
+                    </button>
+                </div>
+
+                <div class="subscription-plan featured">
+                    <span>POPULAR</span>
+                    <h4>Monthly</h4>
+                    <h2>$250</h2>
+                    <p>30 days of promotion</p>
+                    <button onclick="selectSubscription('Monthly', 250)">
+                        Choose Plan
+                    </button>
+                </div>
+
+                <div class="subscription-plan">
+                    <h4>6 Months</h4>
+                    <h2>$470</h2>
+                    <p>180 days of promotion</p>
+                    <button onclick="selectSubscription('6 Months', 470)">
+                        Choose Plan
+                    </button>
+                </div>
+
+                <div class="subscription-plan">
+                    <h4>Yearly</h4>
+                    <h2>$999</h2>
+                    <p>365 days of promotion</p>
+                    <button onclick="selectSubscription('Yearly', 999)">
+                        Choose Plan
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Popup will be added in the next step -->
+
+    <!-- PAYMENT POPUP -->
+    <div class="payment-overlay" id="paymentOverlay">
+
+        <div class="payment-modal">
+
+            <button type="button" class="payment-close" id="closePayment">
+                &times;
+            </button>
+
+            <span class="subscription-tag">NAYA GOOD SALES</span>
+
+            <h2>Complete Your Subscription</h2>
+
+            <p class="payment-description">
+                Choose your preferred payment method to continue.
+            </p>
+
+            <!-- SELECTED SUBSCRIPTION -->
+            <div class="payment-summary">
+                <p>Your Selected Plan</p>
+                <h3 id="paymentPlan">Monthly</h3>
+
+                <p>Subscription Amount</p>
+                <h2 id="paymentPrice">$250</h2>
+            </div>
+
+            <!-- PAYMENT METHODS -->
+            <div class="payment-methods">
+
+                <h3>Available Payment Methods</h3>
+
+                <div class="payment-method active">
+                    <div>
+                        <i class="bi bi-currency-bitcoin"></i>
+                        <strong>Bitcoin (BTC)</strong>
+                    </div>
+                    <span class="available">Available</span>
+                </div>
+
+                <div class="payment-method disabled">
+                    <div>
+                        <i class="bi bi-paypal"></i>
+                        <strong>PayPal</strong>
+                    </div>
+                    <span>Coming Soon</span>
+                </div>
+
+                <div class="payment-method disabled">
+                    <div>
+                        <i class="bi bi-bank"></i>
+                        <strong>Zelle</strong>
+                    </div>
+                    <span>Coming Soon</span>
+                </div>
+
+                <div class="payment-method disabled">
+                    <div>
+                        <i class="bi bi-cash-coin"></i>
+                        <strong>Cash App</strong>
+                    </div>
+                    <span>Coming Soon</span>
+                </div>
+
+            </div>
+
+            <!-- BITCOIN PAYMENT DETAILS -->
+            <div class="btc-payment-info">
+
+                <h3>
+                    <i class="bi bi-currency-bitcoin"></i>
+                    Bitcoin Payment Details
+                </h3>
+
+                <p>Send your payment to this Bitcoin wallet:</p>
+
+                <div class="wallet-address" id="btcWalletAddress">
+                    bc1qdch933ugc7hsf6wj2xfrn3u5fyjnnlca3fd9tf
+                </div>
+
+                <button type="button" id="copyWallet">
+                    <i class="bi bi-copy"></i>
+                    Copy Wallet Address
+                </button>
+
+                <p class="payment-warning">
+                    Important: Only send BTC through the Bitcoin network.
+                    Sending another cryptocurrency or using another network
+                    may result in permanent loss of funds.
+                </p>
+
+            </div>
+
+            <!-- PAYMENT SUBMISSION -->
+            <form id="paymentForm">
+
+                <div class="form-group">
+
+                    <label for="transactionId">
+                        Bitcoin Transaction ID (TXID)
+                    </label>
+
+                    <input type="text" id="transactionId" placeholder="Paste your transaction ID here" required>
+
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Submit Payment for Verification
+                </button>
+
+                <p id="paymentMessage"></p>
+
+            </form>
+
+            <p class="payment-footer">
+                Your subscription will activate after payment verification.
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+            <h2>NAYA <span>SALES</span></h2>
+
+            <nav>
+                <a href="#" class="active"><i class="bi bi-grid"></i> Dashboard</a>
+                <a href="#add-product"><i class="bi bi-plus-circle"></i> Add Product</a>
+                <a href="#my-products"><i class="bi bi-box-seam"></i> My Products</a>
+                <a href="#"><i class="bi bi-cart"></i> Orders</a>
+                <a href="#"><i class="bi bi-shop"></i> My Store</a>
+                <a href="#"><i class="bi bi-gear"></i> Settings</a>
+            </nav>
+
+            <button class="logout">
+                <i class="bi bi-box-arrow-right"></i> Logout
+            </button>
+        </aside>
+
+        <main class="main-content">
+
+            <button class="promote-products-btn" onclick="openSubscription()">
+                <i class="bi bi-megaphone-fill"></i>
+                Promote My Products
+            </button>
+
+
+
+            <header class="topbar">
+                <div>
+                    <h2>Dashboard</h2>
+                    <p>Manage your products and store.</p>
+                </div>
+
+                <div class="profile">
+                    <i class="bi bi-person-circle"></i>
+                    <span>Seller Account</span>
+                </div>
+            </header>
+
+            <section class="welcome">
+                <h1>Welcome to NAYA GOOD SALES</h1>
+                <p>Manage your business and grow your sales.</p>
+            </section>
+
+            <section class="stats">
+
+                <div class="stat-card">
+                    <i class="bi bi-box-seam"></i>
+                    <h3>Total Products</h3>
+                    <h2 id="totalProducts">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <i class="bi bi-cart-check"></i>
+                    <h3>Total Orders</h3>
+                    <h2>0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <i class="bi bi-clock-history"></i>
+                    <h3>Pending Approval</h3>
+                    <h2 id="pendingProducts">0</h2>
+                </div>
+
+            </section>
+
+            <section class="product-section" id="add-product">
+
+                <h2>Add New Product</h2>
+
+                <form id="productForm">
+
+                    <div class="form-group">
+                        <label>Product Name</label>
+                        <input type="text" id="name" required placeholder="Enter product name">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="category" required>
+                            <option value="">Select category</option>
+                            <option>Carved Wood</option>
+                            <option>Rock & Stone</option>
+                            <option>Electronics</option>
+                            <option>Fashion</option>
+                            <option>Food & Groceries</option>
+                            <option>Home & Furniture</option>
+                            <option>Other Products</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Brand</label>
+                        <input type="text" id="brand" placeholder="Product brand">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Price ($)</label>
+                        <input type="number" id="price" min="1" required placeholder="Enter price">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Available Stock</label>
+                        <input type="number" id="stock" min="0" required placeholder="Enter stock">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="description" placeholder="Describe your product"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Product Image</label>
+                        <input type="file" id="image" accept="image/jpeg,image/png,image/webp">
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        Submit Product
+                    </button>
+
+                    <p id="message"></p>
+
+                </form>
+
+            </section>
+
+            <section class="product-section" id="my-products">
+                <h2>My Products</h2>
+
+                <!-- Product Promotion Banner -->
+                <div class="products-promotion-banner">
+                    <div>
+                        <span>GROW YOUR SALES</span>
+                        <h3>Give Your Products More Visibility!</h3>
+                        <p>
+                            Want more customers to discover your products?
+                            Choose a promotion plan and give your products
+                            more exposure across NAYA GOOD SALES.
+                        </p>
+                    </div>
+
+                    <button onclick="openSubscription()">
+                        <i class="bi bi-megaphone-fill"></i>
+                        Promote My Products
+                    </button>
+                </div>
+
+                <div id="productList">
+                    Loading products...
+                </div>
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="dashboard.js"></script>
+
+</body>
+
+</html>
