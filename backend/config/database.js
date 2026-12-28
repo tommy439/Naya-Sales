@@ -1,22 +1,37 @@
+const { Pool } = require("pg");
 
-const fs = require("fs").promises;
-const path = require("path");
-
-const dbPath = path.join(__dirname, "../db.json");
+const pool = new Pool({
+    connectionString: process.env.DATABASE_URL,
+    ssl: {
+        rejectUnauthorized: false
+    }
+});
 
 async function readDB() {
-    const data = await fs.readFile(dbPath, "utf8");
-    return JSON.parse(data);
+    const result = await pool.query(
+        "SELECT data FROM app_state WHERE id = 1"
+    );
+
+    if (result.rows.length === 0) {
+        throw new Error("Database has not been initialized yet.");
+    }
+
+    return result.rows[0].data;
 }
 
 async function writeDB(data) {
-    await fs.writeFile(
-        dbPath,
-        JSON.stringify(data, null, 2)
+    await pool.query(
+        `INSERT INTO app_state (id, data, updated_at)
+         VALUES (1, $1, NOW())
+         ON CONFLICT (id)
+         DO UPDATE SET data = EXCLUDED.data,
+                       updated_at = NOW()`,
+        [JSON.stringify(data)]
     );
 }
 
 module.exports = {
     readDB,
-    writeDB
+    writeDB,
+    pool
 };
