@@ -98,7 +98,7 @@ paymentForm.addEventListener("submit", async function (event) {
     }
 
     try {
-        const response = await fetch("http://localhost:3000/api/payments", {
+        const response = await fetch("https://naya-good-sales.onrender.com/api/payments", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -168,7 +168,7 @@ productForm.addEventListener("submit", async function (event) {
     message.style.color = "blue";
 
     try {
-        const response = await fetch("http://localhost:3000/api/products", {
+        const response = await fetch("https://naya-good-sales.onrender.com/api/products", {
             method: "POST",
             headers: {
                 "Authorization": "Bearer " + token
